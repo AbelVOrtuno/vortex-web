@@ -9,11 +9,11 @@
   transition: transform .2s, background .2s, border-color .2s;
 
   &-primary {
-    background: var(--magenta);
+    background: #b8175d;
     color: #fff;
 
     &:hover {
-      background: #c81f68;
+      background: #97134c;
       transform: translateY(-2px);
     }
 

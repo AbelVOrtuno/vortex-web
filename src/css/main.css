@@ -626,11 +626,11 @@ h1.title .line2 {
   transition: transform 0.2s, background 0.2s, border-color 0.2s;
 }
 .btn-primary {
-  background: var(--magenta);
+  background: #b8175d;
   color: #fff;
 }
 .btn-primary:hover {
-  background: #c81f68;
+  background: #97134c;
   transform: translateY(-2px);
 }
 .btn-primary svg {
