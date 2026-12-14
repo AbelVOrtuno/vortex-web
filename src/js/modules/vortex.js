@@ -35,24 +35,28 @@ const VORTEX_PRESETS = {
   },
   
   essential: {
-    renderer : 'spiral',
+    renderer: 'spiral',
+
     colors: [
-      [239, 68, 68],
-      [230, 41, 122],
       [139, 92, 246],
+      [168, 85, 247],
+      [217, 70, 239],
       [59, 130, 246],
-      [239, 68, 68]
+      [139, 92, 246]
     ],
-    arms: 5,
+
+    arms: 4,
     strands: 3,
-    steps: 70,
+    steps: 55,
     chunk: 5,
-    coreSize: 0.075,
-    radius: 0.82,
+
+    coreSize: 0.035,
+    radius: 0.48,
+
     squash: 0.82,
     wind: 3.1,
     rotation: 1.4,
-    rotationSpeed: 0.12
+    rotationSpeed: 0.16
   },
 
   business: {
@@ -236,6 +240,41 @@ if (config.renderer === 'filament') {
 
   }
 }
+
+// ========================================
+// PARTÍCULAS DE COSMIC SPIRAL — ESSENTIAL
+// ========================================
+
+const spiralParticles = [];
+
+if (config.renderer === 'spiral') {
+
+  const PARTICLE_COUNT = LOW_POWER ? 90 : 160;
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+
+    spiralParticles.push({
+
+      arm: Math.floor(Math.random() * config.arms),
+
+      progress: Math.random(),
+
+      offset: (Math.random() - 0.5) * 0.7,
+
+      size: Math.random() * 1.5 + 0.3,
+
+      phase: Math.random() * Math.PI * 2,
+
+      speed: Math.random() * 0.12 + 0.03,
+
+      colorT: Math.random()
+
+    });
+
+  }
+
+}
+
 
 // ========================================
 // NUBES DE POLVO CÓSMICO — BUSINESS
@@ -780,7 +819,122 @@ for (let arm = 0; arm < config.arms; arm++) {
 }
 
 
-  const FRAME_INTERVAL = LOW_POWER ? 1000 / 30 : 0; // cap to 30fps on touch/small screens
+// ========================================
+// ESSENTIAL — COSMIC SPIRAL OPTIMIZADA
+// ========================================
+
+function drawSpiralGalaxy() {
+
+  const rotation = time * config.rotationSpeed;
+  const SEGMENTS = LOW_POWER ? 32 : 42;
+
+  // 1. Brazos espirales
+  for (let arm = 0; arm < config.arms; arm++) {
+
+    ctx.beginPath();
+
+    for (let step = 0; step <= SEGMENTS; step++) {
+
+      const progress = step / SEGMENTS;
+
+      const radius =
+        coreR + (maxR - coreR) * progress;
+
+      const armAngle =
+        (arm / config.arms) * Math.PI * 2;
+
+      const spiralAngle =
+        armAngle +
+        config.wind * Math.log(radius / coreR + 1) +
+        rotation;
+
+      const irregularity =
+        Math.sin(progress * 16 + arm * 2.3 + time * 0.2) * 0.12;
+
+      const angle = spiralAngle + irregularity;
+
+      const x = cx + Math.cos(angle) * radius;
+      const y = cy + Math.sin(angle) * radius * config.squash;
+
+      if (step === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+    }
+
+    const color = paletteColor(arm / config.arms);
+
+    ctx.strokeStyle = rgba(color, 0.24);
+    ctx.lineWidth = 1.5 * DPR;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+  }
+
+  // 2. Partículas cósmicas
+  spiralParticles.forEach(particle => {
+
+    const progress = particle.progress;
+
+    const radius =
+      coreR + (maxR - coreR) * progress;
+
+    const armAngle =
+      (particle.arm / config.arms) * Math.PI * 2;
+
+    const spiralAngle =
+      armAngle +
+      config.wind * Math.log(radius / coreR + 1) +
+      rotation;
+
+    const irregularity =
+      Math.sin(progress * 20 + particle.phase + time * 0.2) * 0.12;
+
+    const angle =
+      spiralAngle + particle.offset + irregularity;
+
+    const x = cx + Math.cos(angle) * radius;
+    const y = cy + Math.sin(angle) * radius * config.squash;
+
+    const pulse =
+      0.5 + Math.sin(time * particle.speed + particle.phase) * 0.25;
+
+    const color = paletteColor(particle.colorT);
+
+    ctx.beginPath();
+    ctx.fillStyle = rgba(color, pulse * (1 - progress * 0.3));
+    ctx.arc(x, y, particle.size * DPR, 0, Math.PI * 2);
+    ctx.fill();
+
+  });
+
+  // 3. Núcleo pequeño y luminoso
+  const glowRadius = coreR * 2.2;
+
+  const nucleusGradient = ctx.createRadialGradient(
+    cx, cy, 0,
+    cx, cy, glowRadius
+  );
+
+  nucleusGradient.addColorStop(0, 'rgba(255,255,255,0.65)');
+  nucleusGradient.addColorStop(0.2, 'rgba(216,180,254,0.35)');
+  nucleusGradient.addColorStop(0.55, 'rgba(139,92,246,0.12)');
+  nucleusGradient.addColorStop(1, 'rgba(59,130,246,0)');
+
+  ctx.beginPath();
+  ctx.fillStyle = nucleusGradient;
+  ctx.arc(cx, cy, glowRadius, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.fillStyle = 'rgba(245,243,255,0.8)';
+  ctx.arc(cx, cy, Math.max(1.5, coreR * 0.18), 0, Math.PI * 2);
+  ctx.fill();
+
+}
+
+
+  const FRAME_INTERVAL = config.renderer === 'spiral' ? 1000 / 30 : LOW_POWER ? 1000 / 30 : 0; // cap to 30fps on touch/small screens
   let lastFrame = 0;
 
   function draw(now) {
@@ -802,14 +956,28 @@ for (let arm = 0; arm < config.arms; arm++) {
     });
 
     if (config.renderer === 'filament') {
+
       drawFilamentGalaxy();
+
+    } else if (config.renderer === 'spiral') {
+
+      drawSpiralGalaxy();
+
     } else {
-      strands.forEach(drawStrand);
+
+    strands.forEach(drawStrand);
+
     }
 
     ctx.globalCompositeOperation = 'source-over';
 
     // event horizon rim + solid core + vignette, all pre-built in resize()
+    // ========================================
+    // EFECTOS DEL VÓRTICE CLÁSICO — HOME
+    // ========================================
+
+  if (config.renderer === 'signature') {
+
     ctx.fillStyle = rimGrad;
     ctx.beginPath();
     ctx.arc(cx, cy, coreR * 1.5, 0, Math.PI * 2);
@@ -822,7 +990,8 @@ for (let arm = 0; arm < config.arms; arm++) {
 
     ctx.fillStyle = vignetteGrad;
     ctx.fillRect(0, 0, W, H);
-  }
 
+    } 
+  }
   requestAnimationFrame(draw);
 }
