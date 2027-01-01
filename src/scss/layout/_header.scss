@@ -150,4 +150,15 @@ nav a:focus-visible,
       }
     }
   }
+
+  body:not(.tier-page).nav-open #primary-navigation a {
+    color: #a5a5b5;
+    transition: color 0.3s ease;
+
+    &:hover,
+    &:active,
+    &.active {
+      color: #f5f5f7;
+    }
+  }
 }

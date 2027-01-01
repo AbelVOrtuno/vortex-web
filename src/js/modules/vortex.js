@@ -5,7 +5,111 @@
  * cached gradients, and fewer strands on touch/low-power devices.
  */
 
-export function initVortex(canvasId = 'vortex-canvas') {
+
+// ========================================
+// CONFIGURACIONES VISUALES VORTEX
+// ========================================
+
+const VORTEX_PRESETS = {
+  home: {
+    renderer: 'signature',
+
+    colors: [
+      [139, 92, 246],
+      [59, 130, 246],
+      [230, 41, 122],
+      [197, 162, 99],
+      [139, 92, 246]
+    ],
+
+    arms: 6,
+    strands: 4,
+    steps: 84,
+    chunk: 6,
+    coreSize: 0.09,
+    radius: 0.95,
+    squash: 0.78,
+    wind: 3.6,
+    rotation: 1.35,
+    rotationSpeed: 0.085
+  },
+  
+  essential: {
+    renderer: 'spiral',
+
+    colors: [
+      [139, 92, 246],
+      [168, 85, 247],
+      [217, 70, 239],
+      [59, 130, 246],
+      [139, 92, 246]
+    ],
+
+    arms: 4,
+    strands: 3,
+    steps: 55,
+    chunk: 5,
+
+    coreSize: 0.035,
+    radius: 0.48,
+
+    squash: 0.82,
+    wind: 3.1,
+    rotation: 1.4,
+    rotationSpeed: 0.16
+  },
+
+  business: {
+    renderer: 'filament',
+    colors: [
+      [37, 99, 235],
+      [34, 211, 238],
+      [96, 165, 250],
+      [59, 130, 246],
+      [37, 99, 235]
+    ],
+    arms: 6,
+    strands: 3,
+    steps: 72,
+    chunk: 5,
+    coreSize: 0.085,
+    radius: 0.88,
+    squash: 0.76,
+    wind: 3.5,
+    rotation: 1.2,
+    rotationSpeed: 0.10
+  },
+
+  luxury: {
+    renderer : 'golden',
+    colors: [
+      [197, 162, 99],
+      [255, 225, 170],
+      [217, 200, 178],
+      [180, 135, 75],
+      [197, 162, 99]
+    ],
+    arms: 7,
+    strands: 3,
+    steps: 80,
+    chunk: 5,
+    coreSize: 0.09,
+    radius: 0.92,
+    squash: 0.74,
+    wind: 3.8,
+    rotation: 1.3,
+    rotationSpeed: 0.09
+  }
+
+};
+
+export function initVortex(
+  canvasId = 'vortex-canvas',
+  presetName = 'essential'
+) {
+  
+  // Seleccionar configuración visual
+  const config = VORTEX_PRESETS[presetName] || VORTEX_PRESETS.essential;
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
 
@@ -37,12 +141,13 @@ export function initVortex(canvasId = 'vortex-canvas') {
   }
 
   function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, LOW_POWER ? 1 : 1.5);
+    DPR = Math.min(window.devicePixelRatio || 1, LOW_POWER ? 1 : 1.25);
     W = canvas.width = canvas.offsetWidth * DPR;
     H = canvas.height = canvas.offsetHeight * DPR;
-    cx = W * 0.68; cy = H * 0.5;
-    coreR = Math.min(W, H) * 0.075;
-    maxR = Math.max(W, H) * 0.82; // bigger, fills most of the hero
+    cx = W * 0.68;
+    cy = H * 0.5;
+    coreR = Math.min(W, H) * config.coreSize;
+    maxR = Math.max(W, H) * config.radius; // bigger, fills most of the hero
     buildStars();
 
     // Cache gradients here instead of rebuilding every frame (expensive).
@@ -69,13 +174,7 @@ export function initVortex(canvasId = 'vortex-canvas') {
   });
 
   // Cyclic palette: red -> magenta -> violet -> blue -> back to red
-  const stops = [
-    [239, 68, 68],
-    [230, 41, 122],
-    [139, 92, 246],
-    [59, 130, 246],
-    [239, 68, 68]
-  ];
+  const stops = config.colors;
   function paletteColor(t) {
     t = ((t % 1) + 1) % 1;
     const seg = t * (stops.length - 1);
@@ -89,8 +188,11 @@ export function initVortex(canvasId = 'vortex-canvas') {
   }
   function rgba(c, a) { return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
 
-  const ARMS = LOW_POWER ? 4 : 5;
-  const STRANDS_PER_ARM = LOW_POWER ? 2 : 3;
+  const ARMS = LOW_POWER ? Math.max(3, config.arms - 1)
+  : config.arms;
+
+  const STRANDS_PER_ARM = LOW_POWER ? Math.max(2, config.strands - 1)
+  : config.strands;
   const strands = [];
   for (let a = 0; a < ARMS; a++) {
     for (let s = 0; s < STRANDS_PER_ARM; s++) {
@@ -105,8 +207,201 @@ export function initVortex(canvasId = 'vortex-canvas') {
     }
   }
 
-  const STEPS = LOW_POWER ? 40 : 70;
-  const CHUNK = LOW_POWER ? 3 : 5;
+  const STEPS = LOW_POWER ? 40 :config.steps;
+  const CHUNK = LOW_POWER ? 3 :config.chunk;
+
+
+// ========================================
+// PARTÍCULAS DE LA GALAXIA BUSINESS
+// ========================================
+
+const filamentParticles = [];
+
+if (config.renderer === 'filament') {
+
+  const PARTICLE_COUNT = LOW_POWER ? 900 : 1400;
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+
+    filamentParticles.push({
+      arm: Math.floor(Math.random() * config.arms),
+
+      progress: Math.random(),
+
+      offset: (Math.random() - 0.5) * 0.55,
+
+      size: Math.random() * 1.5 + 0.3,
+
+      phase: Math.random() * Math.PI * 2,
+
+      speed: Math.random() * 0.15 + 0.04,
+
+      colorT: Math.random()
+    });
+
+  }
+}
+
+// ========================================
+// PARTÍCULAS DE COSMIC SPIRAL — ESSENTIAL
+// ========================================
+
+const spiralParticles = [];
+
+if (config.renderer === 'spiral') {
+
+  const PARTICLE_COUNT = LOW_POWER ? 90 : 160;
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+
+    spiralParticles.push({
+
+      arm: Math.floor(Math.random() * config.arms),
+
+      progress: Math.random(),
+
+      offset: (Math.random() - 0.5) * 0.7,
+
+      size: Math.random() * 1.5 + 0.3,
+
+      phase: Math.random() * Math.PI * 2,
+
+      speed: Math.random() * 0.12 + 0.03,
+
+      colorT: Math.random()
+
+    });
+
+  }
+
+}
+
+
+// ========================================
+// PARTÍCULAS DORADAS — LUXURY
+// ========================================
+
+const goldenParticles = [];
+
+if (config.renderer === 'golden') {
+
+  const PARTICLE_COUNT = LOW_POWER ? 160 : 360;
+
+  for (let particleIndex = 0; particleIndex < PARTICLE_COUNT; particleIndex++) {
+
+    goldenParticles.push({
+      arm: Math.floor(Math.random() * config.arms),
+
+      progress: Math.random(),
+
+      offset: (Math.random() - 0.5) * 0.65,
+
+      size: Math.random() * 1.3 + 0.35,
+
+      phase: Math.random() * Math.PI * 2,
+
+      speed: Math.random() * 0.45 + 0.15,
+
+      colorT: Math.random()
+    });
+
+  }
+}
+
+
+
+// ========================================
+// NUBES DE POLVO CÓSMICO — BUSINESS
+// ========================================
+
+const dustClouds = [];
+
+if (config.renderer === 'filament') {
+
+  const DUST_COUNT = LOW_POWER ? 180 : 300;
+
+  for (let i = 0; i < DUST_COUNT; i++) {
+
+    dustClouds.push({
+
+      arm: Math.floor(Math.random() * config.arms),
+
+      progress: Math.random(),
+
+      spread: (Math.random() - 0.5) * 0.9,
+
+      size: Math.random() * 2.5 + 0.5,
+
+      opacity: Math.random() * 0.12 + 0.025,
+
+      phase: Math.random() * Math.PI * 2
+
+    });
+  }
+}
+
+// ========================================
+// PARTÍCULAS DE PROFUNDIDAD GALÁCTICA
+// ========================================
+
+const depthParticles = [];
+
+if (config.renderer === 'filament') {
+
+  const DEPTH_COUNT = LOW_POWER ? 250 : 400;
+
+  for (let i = 0; i < DEPTH_COUNT; i++) {
+
+    depthParticles.push({
+
+      x: Math.random(),
+      y: Math.random(),
+
+      size: Math.random() * 1.2 + 0.2,
+
+      opacity: Math.random() * 0.35 + 0.05,
+
+      phase: Math.random() * Math.PI * 2,
+
+      speed: Math.random() * 0.2 + 0.05
+
+    });
+  }
+}
+
+// ========================================
+// REGIONES LUMINOSAS DE LOS BRAZOS
+// ========================================
+
+const armHighlights = [];
+
+if (config.renderer === 'filament') {
+
+  const HIGHLIGHT_COUNT = LOW_POWER ? 45 : 65;
+
+  for (let i = 0; i < HIGHLIGHT_COUNT; i++) {
+
+    armHighlights.push({
+
+      arm: Math.floor(Math.random() * config.arms),
+
+      progress: Math.random() * 0.75 + 0.15,
+
+      offset: (Math.random() - 0.5) * 0.3,
+
+      size: Math.random() * 2.5 + 1,
+
+      phase: Math.random() * Math.PI * 2,
+
+      speed: Math.random() * 0.5 + 0.2,
+
+      color: Math.random()
+
+    });
+
+  }
+
+}
 
   function drawStrand(strand) {
     const pointsPerChunk = STEPS / CHUNK;
@@ -116,14 +411,16 @@ export function initVortex(canvasId = 'vortex-canvas') {
       const tt = i / STEPS; // 0 near core -> 1 at outer edge
       const r = coreR + (maxR - coreR) * Math.pow(tt, 0.92);
       // logarithmic spiral winding
-      const wind = 3.1 * Math.log(r / coreR);
+      const wind = config.wind * Math.log(r / coreR);
       // differential rotation: inner sections sweep faster (Keplerian feel)
-      const diffRotation = (1.4 / Math.sqrt(tt + 0.06)) * (time * 0.12);
+      const diffRotation = 
+      (config.rotation / Math.sqrt(tt + 0.06))*
+      (time * config.rotationSpeed);
       // organic wobble so arms look like turbulent filaments, not perfect curves
       const wobble = Math.sin(tt * strand.wobbleFreq * Math.PI + strand.wobblePhase + time * 0.4) * strand.wobbleAmp * (1 - tt * 0.6);
       const theta = strand.baseAngle + wind + diffRotation + wobble;
 
-      const squash = 0.82; // slight ellipse for perspective
+      const squash = config.squash; // slight ellipse for perspective
       const x = cx + Math.cos(theta) * r + mouseX * DPR * tt;
       const y = cy + Math.sin(theta) * r * squash + mouseY * DPR * tt;
       pts.push({ x, y, tt });
@@ -156,15 +453,734 @@ export function initVortex(canvasId = 'vortex-canvas') {
     }
   }
 
-  const FRAME_INTERVAL = LOW_POWER ? 1000 / 30 : 0; // cap to 30fps on touch/small screens
+// ========================================
+// GALAXIA BUSINESS — FILAMENTOS CÓSMICOS
+// ========================================
+
+function drawFilamentGalaxy() {
+
+  // ========================================
+  // DIBUJAR PARTÍCULAS DE PROFUNDIDAD
+  // ========================================
+
+  depthParticles.forEach(particle => {
+
+  const twinkle =
+    0.5 + Math.sin(
+      time * particle.speed + particle.phase
+    ) * 0.5;
+
+  const alpha =
+    particle.opacity * twinkle;
+
+    const x = particle.x * W;
+    const y = particle.y * H;
+
+    ctx.beginPath();
+
+    ctx.fillStyle = `rgba(180, 210, 255, ${alpha})`;
+
+    ctx.arc(
+      x,
+      y,
+      particle.size * DPR,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+  });
+
+  const rotation = time * config.rotationSpeed;
+
+// ========================================
+// BRAZOS LUMINOSOS DE LA GALAXIA
+// ========================================
+
+for (let arm = 0; arm < config.arms; arm++) {
+
+  ctx.beginPath();
+
+  for (let step = 0; step <= 100; step++) {
+
+    const progress = step / 100;
+
+    const radius =
+      coreR + (maxR - coreR) * progress;
+
+    const angle =
+      (arm / config.arms) * Math.PI * 2 +
+      config.wind * Math.log(radius / coreR + 1) +
+      time * config.rotationSpeed;
+
+    const irregularity =
+      Math.sin(progress * 24 + time * 0.5 + arm) * 0.035;
+
+    const finalRadius =
+      radius * (1 + irregularity);
+
+    const x =
+      cx + Math.cos(angle) * finalRadius;
+
+    const y =
+      cy + Math.sin(angle) * finalRadius * config.squash;
+
+    if (step === 0) {
+      ctx.moveTo(x, y);
+    } else {
+      ctx.lineTo(x, y);
+    }
+
+  }
+
+  const color = paletteColor(arm / config.arms);
+
+  ctx.strokeStyle = rgba(color, 0.13);
+  ctx.lineWidth = 2.2 * DPR;
+  ctx.stroke();
+
+}
+
+// ========================================
+// DIBUJAR NUBES DE POLVO CÓSMICO
+// ========================================
+
+dustClouds.forEach(cloud => {
+
+  const progress = cloud.progress;
+
+  const radius =
+    coreR + (maxR - coreR) * Math.pow(progress, 0.85);
+
+  const armAngle =
+    (cloud.arm / config.arms) * Math.PI * 2;
+
+  const spiralAngle =
+    armAngle +
+    config.wind * Math.log(radius / coreR + 1) +
+    time * config.rotationSpeed;
+
+  const angle =
+    spiralAngle + cloud.spread;
+
+  const x =
+    cx + Math.cos(angle) * radius;
+
+  const y =
+    cy + Math.sin(angle) * radius * config.squash;
+
+  const pulse =
+    0.75 + Math.sin(time * 0.25 + cloud.phase) * 0.25;
+
+  const color = paletteColor(cloud.progress);
+
+  ctx.beginPath();
+
+  ctx.fillStyle = rgba(color, cloud.opacity * pulse);
+
+  ctx.arc(
+    x,
+    y,
+    cloud.size * DPR,
+    0,
+    Math.PI * 2
+  );
+
+  ctx.fill();
+
+});
+
+// ========================================
+// DESTELLOS LUMINOSOS DE LOS BRAZOS
+// ========================================
+
+armHighlights.forEach(highlight => {
+
+  const progress = highlight.progress;
+
+  const radius =
+    coreR + (maxR - coreR) * Math.pow(progress, 0.85);
+
+  const armAngle =
+    (highlight.arm / config.arms) * Math.PI * 2;
+
+  const spiralAngle =
+    armAngle +
+    config.wind * Math.log(radius / coreR + 1) +
+    time * config.rotationSpeed;
+
+  const angle =
+    spiralAngle + highlight.offset;
+
+  const x =
+    cx + Math.cos(angle) * radius;
+
+  const y =
+    cy + Math.sin(angle) * radius * config.squash;
+
+  const pulse =
+    0.5 + Math.sin(
+      time * highlight.speed + highlight.phase
+    ) * 0.5;
+
+  const color = paletteColor(highlight.color);
+
+  const glowRadius = highlight.size * 5 * DPR;
+
+  const gradient = ctx.createRadialGradient(
+    x, y, 0,
+    x, y, glowRadius
+  );
+
+  gradient.addColorStop(0, rgba(color, 0.5 * pulse));
+  gradient.addColorStop(0.35, rgba(color, 0.2 * pulse));
+  gradient.addColorStop(1, rgba(color, 0));
+
+  ctx.beginPath();
+  ctx.fillStyle = gradient;
+  ctx.arc(x, y, glowRadius, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.fillStyle = rgba(color, 0.65 * pulse);
+  ctx.arc(x, y, highlight.size * DPR, 0, Math.PI * 2);
+  ctx.fill();
+
+});
+
+// ========================================
+// FILAMENTOS IRREGULARES Y TURBULENTOS
+// ========================================
+
+for (let arm = 0; arm < config.arms; arm++) {
+
+  const FILAMENT_COUNT = 5;
+  const SEGMENTS = 70;
+
+  for (let strand = 0; strand < FILAMENT_COUNT; strand++) {
+
+    const phase = strand * 2.4 + arm * 1.7;
+
+    ctx.beginPath();
+
+    for (let step = 0; step <= SEGMENTS; step++) {
+
+      const progress = step / SEGMENTS;
+
+      const radius =
+        coreR + (maxR - coreR) * progress;
+
+      const baseAngle =
+        (arm / config.arms) * Math.PI * 2 +
+        config.wind * Math.log(radius / coreR + 1) +
+        time * config.rotationSpeed;
+
+      // Turbulencia angular.
+      const turbulence =
+        Math.sin(progress * 22 + phase + time * 0.5) * 0.09 +
+        Math.sin(progress * 47 - phase + time * 0.3) * 0.035;
+
+      // Variaciones en el radio.
+      const radialNoise =
+        Math.sin(progress * 30 + phase + time * 0.4) * 0.035;
+
+      const angle =
+        baseAngle + turbulence + (strand - 2) * 0.035;
+
+      const finalRadius =
+        radius * (1 + radialNoise);
+
+      const x =
+        cx + Math.cos(angle) * finalRadius;
+
+      const y =
+        cy + Math.sin(angle) * finalRadius * config.squash;
+
+      if (step === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+
+    }
+
+    const color =
+      paletteColor((arm + strand / FILAMENT_COUNT) / config.arms);
+
+    ctx.strokeStyle = rgba(color, 0.10);
+    ctx.lineWidth = (0.6 + strand * 0.16) * DPR;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+  }
+
+}
+
+  // ========================================
+  // CORRIENTES DE GAS CÓSMICO
+  // ========================================
+
+  const gasColors = [
+    [34, 211, 238],  // Cian
+    [59, 130, 246],  // Azul
+    [249, 115, 22],  // Naranja
+    [96, 165, 250]   // Azul claro
+  ];
+
+  for (let arm = 0; arm < config.arms; arm++) {
+
+    for (let stream = 0; stream < 4; stream++) {
+
+      const progress = 0.2 + stream * 0.17;
+      const radius =
+      coreR + (maxR - coreR) * progress;
+
+      const angle =
+        (arm / config.arms) * Math.PI * 2 +
+        config.wind * Math.log(radius / coreR + 1) +
+        time * config.rotationSpeed;
+
+      const color = gasColors[
+        (arm + stream) % gasColors.length
+      ];
+
+      const pulse =
+        0.65 + Math.sin(time * 0.8 + arm + stream) * 0.35;
+
+      const x = cx + Math.cos(angle) * radius;
+      const y = cy + Math.sin(angle) * radius * config.squash;
+
+      const gradient = ctx.createRadialGradient(
+        x, y, 0,
+        x, y, 28 * DPR
+      );
+
+      gradient.addColorStop(0, rgba(color, 0.16 * pulse));
+      gradient.addColorStop(0.4, rgba(color, 0.07 * pulse));
+      gradient.addColorStop(1, rgba(color, 0));
+
+      ctx.beginPath();
+      ctx.fillStyle = gradient;
+      ctx.arc(x, y, 28 * DPR, 0, Math.PI * 2);
+      ctx.fill();
+  }
+}
+
+  // ========================================
+  // NÚCLEO AZUL-BLANCO LUMINOSO
+  // ========================================
+
+  const glowRadius = coreR * 5;
+
+  const nucleusGradient = ctx.createRadialGradient(
+    cx, cy, 0,
+    cx, cy, glowRadius
+  );
+
+  nucleusGradient.addColorStop(0, 'rgba(255, 255, 255, 0.95)');
+  nucleusGradient.addColorStop(0.12, 'rgba(186, 230, 253, 0.85)');
+  nucleusGradient.addColorStop(0.35, 'rgba(59, 130, 246, 0.35)');
+  nucleusGradient.addColorStop(0.7, 'rgba(37, 99, 235, 0.10)');
+  nucleusGradient.addColorStop(1, 'rgba(37, 99, 235, 0)');
+
+  ctx.beginPath();
+  ctx.fillStyle = nucleusGradient;
+  ctx.arc(cx, cy, glowRadius, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Centro brillante.
+  ctx.beginPath();
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.95)';
+  ctx.arc(cx, cy, coreR * 0.38, 0, Math.PI * 2);
+  ctx.fill();
+
+  filamentParticles.forEach(particle => {
+
+    const progress = particle.progress;
+
+    // Distancia de la partícula respecto al núcleo.
+    const radius =
+      coreR + (maxR - coreR) * Math.pow(progress, 0.85);
+
+    // Distribución de los brazos espirales.
+    const armAngle =
+      (particle.arm / config.arms) * Math.PI * 2;
+
+    // Curvatura de la espiral.
+    const spiralAngle =
+      armAngle +
+      config.wind * Math.log(radius / coreR + 1) +
+      rotation;
+
+    // Pequeñas irregularidades para evitar brazos perfectos.
+    const wobble =
+      Math.sin(progress * 18 + particle.phase + time * 0.4) * 0.12;
+
+    const angle =
+      spiralAngle + particle.offset + wobble;
+
+    const x =
+      cx + Math.cos(angle) * radius;
+
+    const y =
+      cy + Math.sin(angle) * radius * config.squash;
+
+    // Brillo variable de las partículas.
+    const pulse =
+      0.55 + Math.sin(time * particle.speed + particle.phase) * 0.35;
+
+    const alpha =
+      pulse * (1 - progress * 0.45);
+
+    const color = paletteColor(particle.colorT);
+
+    ctx.beginPath();
+
+    ctx.fillStyle = rgba(color, alpha);
+
+    ctx.arc(
+      x,
+      y,
+      particle.size * DPR,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+
+  });
+
+}
+
+
+// ========================================
+// ESSENTIAL — COSMIC SPIRAL OPTIMIZADA
+// ========================================
+
+function drawSpiralGalaxy() {
+
+  const rotation = time * config.rotationSpeed;
+  const SEGMENTS = LOW_POWER ? 32 : 42;
+
+  // 1. Brazos espirales
+  for (let arm = 0; arm < config.arms; arm++) {
+
+    ctx.beginPath();
+
+    for (let step = 0; step <= SEGMENTS; step++) {
+
+      const progress = step / SEGMENTS;
+
+      const radius =
+        coreR + (maxR - coreR) * progress;
+
+      const armAngle =
+        (arm / config.arms) * Math.PI * 2;
+
+      const spiralAngle =
+        armAngle +
+        config.wind * Math.log(radius / coreR + 1) +
+        rotation;
+
+      const irregularity =
+        Math.sin(progress * 16 + arm * 2.3 + time * 0.2) * 0.12;
+
+      const angle = spiralAngle + irregularity;
+
+      const x = cx + Math.cos(angle) * radius;
+      const y = cy + Math.sin(angle) * radius * config.squash;
+
+      if (step === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+    }
+
+    const color = paletteColor(arm / config.arms);
+
+    ctx.strokeStyle = rgba(color, 0.24);
+    ctx.lineWidth = 1.5 * DPR;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+  }
+
+  // 2. Partículas cósmicas
+  spiralParticles.forEach(particle => {
+
+    const progress = particle.progress;
+
+    const radius =
+      coreR + (maxR - coreR) * progress;
+
+    const armAngle =
+      (particle.arm / config.arms) * Math.PI * 2;
+
+    const spiralAngle =
+      armAngle +
+      config.wind * Math.log(radius / coreR + 1) +
+      rotation;
+
+    const irregularity =
+      Math.sin(progress * 20 + particle.phase + time * 0.2) * 0.12;
+
+    const angle =
+      spiralAngle + particle.offset + irregularity;
+
+    const x = cx + Math.cos(angle) * radius;
+    const y = cy + Math.sin(angle) * radius * config.squash;
+
+    const pulse =
+      0.5 + Math.sin(time * particle.speed + particle.phase) * 0.25;
+
+    const color = paletteColor(particle.colorT);
+
+    ctx.beginPath();
+    ctx.fillStyle = rgba(color, pulse * (1 - progress * 0.3));
+    ctx.arc(x, y, particle.size * DPR, 0, Math.PI * 2);
+    ctx.fill();
+
+  });
+
+  // 3. Núcleo pequeño y luminoso
+  const glowRadius = coreR * 2.2;
+
+  const nucleusGradient = ctx.createRadialGradient(
+    cx, cy, 0,
+    cx, cy, glowRadius
+  );
+
+  nucleusGradient.addColorStop(0, 'rgba(255,255,255,0.65)');
+  nucleusGradient.addColorStop(0.2, 'rgba(216,180,254,0.35)');
+  nucleusGradient.addColorStop(0.55, 'rgba(139,92,246,0.12)');
+  nucleusGradient.addColorStop(1, 'rgba(59,130,246,0)');
+
+  ctx.beginPath();
+  ctx.fillStyle = nucleusGradient;
+  ctx.arc(cx, cy, glowRadius, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.fillStyle = 'rgba(245,243,255,0.8)';
+  ctx.arc(cx, cy, Math.max(1.5, coreR * 0.18), 0, Math.PI * 2);
+  ctx.fill();
+
+}
+
+
+// ========================================
+// LUXURY — GOLDEN GALAXY
+// ========================================
+
+function drawGoldenGalaxy() {
+
+  const rotation = time * config.rotationSpeed;
+  const SEGMENTS = LOW_POWER ? 42 : 64;
+
+  // ========================================
+  // 1. BRAZOS ESPIRALES DORADOS
+  // ========================================
+
+  for (let arm = 0; arm < config.arms; arm++) {
+
+    ctx.beginPath();
+
+    for (let step = 0; step <= SEGMENTS; step++) {
+
+      const progress = step / SEGMENTS;
+
+      const radius =
+        coreR + (maxR - coreR) * progress;
+
+      const baseAngle =
+        (arm / config.arms) * Math.PI * 2;
+
+      const spiralAngle =
+        baseAngle +
+        config.wind * Math.log(radius / coreR + 1) +
+        rotation;
+
+      // Irregularidad orgánica.
+      const turbulence =
+        Math.sin(progress * 19 + arm * 2.1 + time * 0.3) * 0.075 +
+        Math.sin(progress * 37 - arm + time * 0.2) * 0.025;
+
+      const radialVariation =
+        Math.sin(progress * 23 + arm * 1.8) * 0.018;
+
+      const angle = spiralAngle + turbulence;
+
+      const finalRadius =
+        radius * (1 + radialVariation);
+
+      const x =
+        cx + Math.cos(angle) * finalRadius;
+
+      const y =
+        cy + Math.sin(angle) * finalRadius * config.squash;
+
+      if (step === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+
+    }
+
+    const color = paletteColor(arm / config.arms);
+
+    // Primera capa: filamento suave.
+    ctx.strokeStyle = rgba(color, 0.38);
+    ctx.lineWidth = 4 * DPR;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // Segunda capa: núcleo del filamento.
+    ctx.strokeStyle = rgba(color, 0.42);
+    ctx.lineWidth = 1.6 * DPR;
+    ctx.shadowColor = 'rgba(197, 162, 99, 0.35)';
+    ctx.shadowBlur = LOW_POWER ? 2 : 5;
+    ctx.shadowBlur = 0;
+    ctx.stroke();
+
+  }
+  // ========================================
+  // 2. PARTÍCULAS DE POLVO ESTELAR
+  // ========================================
+
+  goldenParticles.forEach(particle => {
+
+    const progress = particle.progress;
+
+    const radius =
+      coreR + (maxR - coreR) * Math.pow(progress, 0.88);
+
+    const armAngle =
+      (particle.arm / config.arms) * Math.PI * 2;
+
+    const spiralAngle =
+      armAngle +
+      config.wind * Math.log(radius / coreR + 1) +
+      rotation;
+
+    const irregularity =
+      Math.sin(
+      progress * 21 +
+      particle.phase +
+      time * 0.25
+    ) * 0.14;
+
+    const angle =
+      spiralAngle + particle.offset + irregularity;
+
+    const x =
+      cx + Math.cos(angle) * radius;
+
+    const y =
+      cy + Math.sin(angle) * radius * config.squash;
+
+    const pulse =
+      0.40 +
+      Math.sin(time * particle.speed + particle.phase) * 0.45;
+
+    const alpha =
+      pulse * (1 - progress * 0.35);
+
+    const color = paletteColor(particle.colorT);
+
+    ctx.beginPath();
+
+    ctx.fillStyle = rgba(color, alpha);
+
+    ctx.arc(
+      x,
+      y,
+      particle.size * DPR,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+
+  });
+
+  // ========================================
+  // 3. NÚCLEO DORADO
+  // ========================================
+
+  const glowRadius = coreR * 3.2;
+
+  const nucleusGradient = ctx.createRadialGradient(
+    cx, cy, 0,
+    cx, cy, glowRadius
+  );
+
+  nucleusGradient.addColorStop(
+    0,
+    'rgba(255, 225, 170, 0.48)'
+  );
+
+  nucleusGradient.addColorStop(
+    0.18,
+    'rgba(214, 189, 145, 0.28)'
+  );
+
+  nucleusGradient.addColorStop(
+    0.48,
+    'rgba(177, 138, 80, 0.12)'
+  );
+
+  nucleusGradient.addColorStop(
+    1,
+    'rgba(177, 138, 80, 0)'
+  );
+
+  ctx.beginPath();
+  ctx.fillStyle = nucleusGradient;
+  ctx.arc(cx, cy, glowRadius, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Centro cálido y pequeño.
+  ctx.beginPath();
+
+  ctx.fillStyle = 'rgba(255, 225, 170, 0.65)';
+
+  ctx.arc(
+    cx,
+    cy,
+    Math.max(1.5 * DPR, coreR * 0.16),
+    0,
+    Math.PI * 2
+  );
+
+  ctx.fill();
+
+}
+
+  const FRAME_INTERVAL = 1000 / 30;
   let lastFrame = 0;
+  let rafId = 0;
+  let canvasVisible = true;
+  let pageVisible = !document.hidden;
+
+  function scheduleDraw() {
+    if (!rafId && canvasVisible && pageVisible) {
+      rafId = requestAnimationFrame(draw);
+    }
+  }
 
   function draw(now) {
-    requestAnimationFrame(draw);
-    if (FRAME_INTERVAL && now - lastFrame < FRAME_INTERVAL) return;
+    rafId = 0;
+    if (!canvasVisible || !pageVisible) return;
+
+    if (FRAME_INTERVAL && now - lastFrame < FRAME_INTERVAL) {
+      scheduleDraw();
+      return;
+    }
+    const elapsed = lastFrame ? Math.min((now - lastFrame) / 1000, 0.1) : 0;
     lastFrame = now;
 
-    time += 0.016;
+    time += elapsed;
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
 
@@ -177,11 +1193,34 @@ export function initVortex(canvasId = 'vortex-canvas') {
       ctx.fill();
     });
 
+
+    if (config.renderer === 'filament') {
+
+      drawFilamentGalaxy();
+
+    } else if (config.renderer === 'spiral') {
+
+      drawSpiralGalaxy();
+
+    } else if (config.renderer === 'golden') {
+
+      drawGoldenGalaxy();
+
+    } else {
+
     strands.forEach(drawStrand);
+
+    }
 
     ctx.globalCompositeOperation = 'source-over';
 
     // event horizon rim + solid core + vignette, all pre-built in resize()
+    // ========================================
+    // EFECTOS DEL VÓRTICE CLÁSICO — HOME
+    // ========================================
+
+  if (config.renderer === 'signature') {
+
     ctx.fillStyle = rimGrad;
     ctx.beginPath();
     ctx.arc(cx, cy, coreR * 1.5, 0, Math.PI * 2);
@@ -194,7 +1233,36 @@ export function initVortex(canvasId = 'vortex-canvas') {
 
     ctx.fillStyle = vignetteGrad;
     ctx.fillRect(0, 0, W, H);
+
+    }
+
+    scheduleDraw();
   }
 
-  requestAnimationFrame(draw);
+  document.addEventListener('visibilitychange', () => {
+    pageVisible = !document.hidden;
+    if (!pageVisible && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    } else if (pageVisible) {
+      lastFrame = 0;
+      scheduleDraw();
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const canvasObserver = new IntersectionObserver(entries => {
+      canvasVisible = entries[0].isIntersecting;
+      if (!canvasVisible && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (canvasVisible) {
+        lastFrame = 0;
+        scheduleDraw();
+      }
+    }, { threshold: 0.01 });
+    canvasObserver.observe(canvas);
+  }
+
+  scheduleDraw();
 }

@@ -26,3 +26,8 @@
 @use 'components/buttons';
 @use 'components/chips';
 @use 'components/cards';
+
+// Tier pages
+@use 'tiers/essential';
+@use 'tiers/business';
+@use 'tiers/luxury';

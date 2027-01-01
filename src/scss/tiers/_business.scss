@@ -1,0 +1,696 @@
+// ========================================
+// VORTEX BUSINESS — IDENTIDAD VISUAL
+// ========================================
+
+$tier-bg: #07070b;
+$tier-surface: #11111a;
+$tier-surface-hover: #191925;
+
+$tier-text: #f5f5f7;
+$tier-muted: #a5a5b5;
+
+$tier-accent: #3b82f6;
+$tier-accent-secondary: #8b5cf6;
+
+$tier-border: rgba(255, 255, 255, 0.08);
+
+// ESTILOS GENERALES 
+body.tier-page.tier-business{
+    background-color: $tier-bg;
+    color:$tier-text;
+    font-family: 'inter', sans-serif;
+    overflow-x: hidden;
+
+    a{
+        color: inherit;
+        text-decoration: none;
+    }
+    img{
+        display: block;
+        max-width: 100%;
+    }
+}
+
+// HEADER BUSINESS 
+body.tier-page.tier-business{
+
+    .tier-header{
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        padding: 22px 8vw;
+
+        background: rgba(7, 7, 11, 0.75);
+        backdrop-filter: blur(16px);
+
+        border-bottom: 1px solid $tier-border;
+    }
+    .tier-header .logo{
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        font-size: 1.2rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+
+        span{
+            color: $tier-accent;
+        }
+    }
+    .tier-header .logo-mark{
+        width: 32px;
+        height: 32px;
+    }
+    #primary-navigation ul{
+        display: flex;
+        align-items: flex-start;
+        gap: 28px;
+
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    #primary-navigation a{
+        color: $tier-muted;
+        font-size: 0.9rem;
+        transition: color 0.3s ease;
+
+        &:hover,
+        &:active{
+            color: $tier-text;
+        }
+    }
+}
+
+body.tier-page.tier-business{
+    .menu-toggle{
+        display: none;
+        z-index: 102;
+
+        span{
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+    }
+
+    // Animacion del boton hamburguesa 
+    &.nav-open .menu-toggle{
+        span:nth-child(1){
+            transform: translateY(7px) rotate(45deg);
+        }
+
+        span:nth-child(2){
+            opacity: 0;
+        }
+
+        span:nth-child(3){
+            transform: translateY(-7px) rotate(-45deg);
+        }
+    }
+
+    @media (max-width: 900px){
+        .tier-header{
+            padding: 16px 6vw; 
+        }
+
+        .menu-toggle{
+            display: flex;
+            width: 42px;
+            height: 42px;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+
+            padding: 8px;
+            background: transparent;
+            border: 1px solid $tier-border;
+            border-radius: 10px;
+            cursor: pointer;
+
+            span{
+                width: 22px;
+                height: 2px;
+                background: $tier-text;
+                border-radius: 2px;
+            }
+        }
+        // Ocultar navegacion inicialmente 
+
+        #primary-navigation{
+            display: none;
+        }
+        // Mostrar navegacion cuando el menu esta abierto
+        &.nav-open #primary-navigation{
+            display: block;
+            position: fixed;
+            top: 74px;
+            left: 0;
+            right: 0;
+
+            margin: 0;
+            padding: 25px 7vw 30px;
+
+            background: rgba(7, 7, 11, 0.97);
+            backdrop-filter: blur(18px);
+            border-bottom: 1px solid $tier-border;
+            z-index: 101;
+
+            ul{
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 22px;
+            }
+            a{
+                display: block;
+                font-size: 1rem;
+            }
+        }
+    }
+}
+
+// HERO - BUSINESS 
+
+body.tier-page.tier-business{
+    .tier-hero{
+        position:relative;
+        isolation: isolate;
+        overflow: hidden;
+        min-height: 100vh;
+
+        display: flex;
+        align-items: center;
+
+        padding: 140px 10vw 100px;
+
+        background: 
+            radial-gradient(
+                circle at 80% 45%,
+                rgba(59, 130, 246, 0.14),
+                transparent 35%
+                ),
+                radial-gradient(
+                circle at 65% 70%,
+                rgba(139, 92, 246, 0.10),
+                transparent 40%
+            ),
+            $tier-bg;
+    }
+    .tier-vortex-canvas{
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+    }
+    .tier-hero-content{
+        position: relative;
+        z-index: 2;
+        max-width: 760px;
+    }
+    .kicker{
+        display: inline-block;
+        margin-bottom: 24px;
+
+        color: $tier-accent;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 3px;
+    }
+    .tier-hero h1{
+        margin: 0 0 24px;
+
+        font-size: clamp(3.2rem, 7vw, 6.5rem);
+        font-weight: 800;
+        line-height: 1.05;
+        letter-spacing: -4px;
+
+        span{
+            display: block;
+
+            background: linear-gradient(
+                100deg,
+                $tier-accent,
+                $tier-accent-secondary
+            );
+
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+    }
+    .tier-description{
+        max-width: 600px;
+        margin-bottom: 35px;
+
+        color: $tier-muted;
+        font-size: 1.1rem;
+        line-height: 1.8;
+    }
+    .btn-primary{
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+
+        padding: 15px 25px;
+
+        background: linear-gradient(
+            110deg,
+            $tier-accent,
+            $tier-accent-secondary
+        );
+
+        color: white;
+        font-weight: 600;
+        border-radius: 8px;
+
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        &:hover{
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(59, 130, 246, 0.25,);
+        }
+    }
+}
+
+// HERO RESPONSIVE - BUSINESS
+
+@media (max-width: 900px){
+    body.tier-page.tier-business{
+        .tier-hero{
+            min-height: 90vh;
+            padding: 130px 7vw 80px;
+        }
+        .tier-hero h1{
+            letter-spacing: -2px;
+        }
+        .tier-description{
+            font-size: 1rem;
+        }
+    }
+}
+@media (max-width: 600px){
+    body.tier-page.tier-business{
+        .tier-hero{
+            min-height: 85vh;
+            padding: 120px 6vw 70px;
+        }
+        .tier-hero h1{
+            font-size: clamp(2.8rem, 12vw, 4rem);
+            letter-spacing: -2px;
+        }
+        .tier-description{
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .btn-primary{
+            padding: 13px 20px;
+            font-size: 0.9rem;
+        }
+    }
+}
+
+// SOLUCIONES - BUSINESS 
+body.tier-page.tier-business{
+    .tier-section{
+        padding: 110px 10vw;
+    }
+    .section-heading{
+        max-width: 720px;
+        margin-bottom: 55px;
+
+        h2{
+            margin: 15px 0 20px;
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            line-height: 1.15;
+            letter-spacing: -2px;
+
+            span{
+                display: block;
+                color: $tier-accent;
+            }
+        }
+        p{
+            color: $tier-muted;
+            font-size: 1.05rem;
+            line-height: 1.9;
+        }
+    }
+   
+    .solutions-grid{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+    .solution-card{
+        padding: 35px;
+        background: $tier-surface;
+        border: 1px solid $tier-border;
+        border-radius: 16px;
+
+        transition: 
+            transform 0.3s ease,
+            border-color 0.3s ease,
+            background 0.3s ease;
+        
+        &:hover{
+            transform: translateY(-6px);
+            background: $tier-surface-hover;
+            border-color: rgba(59, 130, 246, 0.45);
+        }
+        .solution-number{
+            display: inline-block;
+            margin-bottom: 28px;
+            color: $tier-accent;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        h3{
+            margin-bottom: 14px;
+            font-size: 1.35rem;
+        }
+        p{
+            color: $tier-muted;
+            line-height: 1.8;
+        }
+    }
+}
+
+// SOLUCIONES RESPONSIVE - BUSINESS
+
+@media (max-width: 900px){
+    body.tier-page.tier-business{
+        .tier-section{
+            padding: 90px 7vw;
+        }
+        .solutions-grid{
+            gap: 18px;
+        }
+        .solution-card{
+            padding: 28px;
+        }
+    }
+}
+
+@media (max-width: 600px){
+    body.tier-page.tier-business{
+        .tier-section{
+            padding: 75px 6vw;
+        }
+        .section-heading{
+            margin-bottom: 38px;
+
+            h2{
+                font-size: clamp(2rem, 9vw, 2.8rem);
+                letter-spacing: -1px;
+            }
+            p{
+                font-size: 0.95rem;
+            }
+        }
+        .solutions-grid{
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        .solution-card{
+            padding: 26px;
+            .solution-number{
+                margin-bottom: 20px;
+            }
+            h3{
+                font-size: 1.3rem;
+            }
+            p{
+                font-size: 0.95rem;
+            }
+        }
+    }
+}
+
+// PROYECTOS - BUSINESS 
+body.tier-page.tier-business{
+    .business-projects-grid{
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 900px;
+    }
+    .business-project-card{
+        overflow: hidden;
+        background: $tier-surface;
+        border: 1px solid $tier-border;
+        border-radius: 18px;
+        transition: transform 0.35s ease, border-color 0.35s;
+        &:hover{
+            transform: translateY(-6px);
+            border-color: rgba(59, 130, 246, 0.45);
+        }
+    }
+    .project-image{
+        overflow: hidden;
+        aspect-ratio: 16 / 9;
+        background: $tier-surface-hover;
+
+        img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+    }
+    .business-project-card:hover .project-image img{
+        transform: scale(1.04);
+    }
+    .project-info{
+        padding: 32px;
+        .project-category{
+            color: $tier-accent;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+        h3{
+            margin: 14px 0;
+            font-size: 1.7rem;
+        }
+        p{
+            max-width: 650px;
+            margin-bottom: 25px;
+            color: $tier-accent;
+            font-weight: 600;
+            transition: gap 0.3s ease;
+
+            &:hover{
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+// RESPONSIVE - PROYECTOS BUSINESS
+
+@media (max-width: 900px){
+    body.tier-page.tier-business{
+        .business-proyects-grid{
+            max-width: 100%;
+        }
+        .project-info{
+            padding: 26px;
+        }
+    }
+}
+
+@media (max-width: 600px){
+    body.tier-page.tier-business{
+        .business-project-card{
+            border-radius: 14px;
+        }
+        .project-info{
+            padding: 22px;
+
+            h3{
+                font-size: 1.4rem;
+            }
+            p{
+                font-size: 0.95rem;
+            }
+        }
+    }
+}
+
+
+// ========================================
+// FOOTER — BUSINESS
+// ========================================
+
+body.tier-page.tier-business {
+
+    .tier-footer {
+        padding: 65px 10vw 25px;
+        background: linear-gradient(
+            180deg,
+            #090910 0%,
+            #07070b 100%
+        );
+        border-top: 1px solid $tier-border;
+    }
+
+    .footer-content {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 60px;
+        padding-bottom: 50px;
+    }
+
+    .footer-brand {
+        max-width: 380px;
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: $tier-text;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+
+            span {
+                color: $tier-accent;
+            }
+
+            .logo-mark {
+                width: 32px;
+                height: 32px;
+                object-fit: contain;
+            }
+        }
+
+        p {
+            max-width: 340px;
+            margin-top: 18px;
+            color: $tier-muted;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+    }
+
+    .footer-navigation {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+
+        span {
+            margin-bottom: 5px;
+            color: $tier-text;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.8px;
+        }
+
+        a {
+            color: $tier-muted;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: $tier-accent;
+            }
+        }
+    }
+
+    .tier-footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding-top: 25px;
+        border-top: 1px solid $tier-border;
+
+        p,
+        span {
+            color: $tier-muted;
+            font-size: 0.78rem;
+        }
+
+        span {
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+    }
+}
+
+
+// ========================================
+// RESPONSIVE — FOOTER BUSINESS
+// ========================================
+
+@media (max-width: 900px) {
+    body.tier-page.tier-business {
+
+        .tier-footer {
+            padding: 55px 7vw 25px;
+        }
+
+        .footer-content {
+            gap: 40px;
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    body.tier-page.tier-business {
+
+        .tier-footer {
+            padding: 45px 6vw 22px;
+        }
+
+        .footer-content {
+            flex-direction: column;
+            gap: 35px;
+            padding-bottom: 35px;
+        }
+
+        .footer-brand {
+            max-width: 100%;
+
+            p {
+                max-width: 100%;
+            }
+        }
+
+        .footer-navigation {
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+            margin-left: 0;
+            padding-left: 0;
+            gap: 14px;
+            a{
+                text-align: center;
+            }
+        }
+
+        .tier-footer-bottom {
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+
+            p,
+            span {
+                font-size: 0.72rem;
+                line-height: 1.6;
+            }
+        }
+    }
+}
