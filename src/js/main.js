@@ -1,5 +1,6 @@
 import { initVortex } from './modules/vortex.js';
 import { initNavScrollSpy, initMobileMenu } from './modules/nav.js';
+import { initLuxuryAnimations } from './modules/luxury-animations.js';
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -11,8 +12,10 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   initVortex('business-vortex-canvas', 'business');
+  initVortex('luxury-vortex-canvas', 'luxury');
 
   initNavScrollSpy();
   initMobileMenu();
 
+  initLuxuryAnimations();
 });

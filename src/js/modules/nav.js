@@ -24,7 +24,15 @@ export function initNavScrollSpy() {
     });
   };
 
-  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  let scrollQueued = false;
+  window.addEventListener('scroll', () => {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    window.requestAnimationFrame(() => {
+      updateActiveLink();
+      scrollQueued = false;
+    });
+  }, { passive: true });
   updateActiveLink();
 }
 

@@ -1,0 +1,1349 @@
+
+// =====================================================
+// VORTEX WEB — LUXURY
+// Identidad champagne, marfil, beige y oro cálido
+// =====================================================
+
+
+// 1. PALETA
+
+$tier-bg: #eee6da;
+$tier-surface: #f8f4ed;
+$tier-text: #45372b;
+$tier-muted: #897968;
+
+$luxury-gold: #b18a50;
+$luxury-gold-light: #d6bd91;
+$luxury-coffee: #725a43;
+$luxury-dark: #30251d;
+
+
+// 2. IDENTIDAD GENERAL
+
+body.tier-luxury {
+
+    background: $tier-bg;
+    color: $tier-text;
+
+    font-family: 'Cormorant Garamond', Georgia, serif;
+
+    overflow-x: hidden;
+
+    .kicker {
+        color: $luxury-gold;
+        letter-spacing: 0.2em;
+        font-size: 0.72rem;
+        font-weight: 600;
+    }
+
+    .tier-header {
+        background: rgba(238, 230, 218, 0.88);
+        border-bottom: 1px solid rgba(177, 138, 80, 0.2);
+        backdrop-filter: blur(18px);
+
+        .logo {
+            color: $luxury-coffee;
+
+            span {
+                color: $luxury-gold;
+            }
+        }
+
+        nav a {
+            color: $tier-text;
+
+            &:hover,
+            &.active {
+                color: $luxury-gold;
+            }
+        }
+
+        .menu-toggle span {
+            background: $luxury-coffee;
+        }
+    }
+
+
+    // 3. HERO
+
+    .luxury-hero {
+        position: relative;
+        min-height: 100vh;
+        background:
+            radial-gradient(
+                ellipse at 70% 45%,
+                rgba(190, 151, 91, 0.16),
+                transparent 55%
+            ),
+            linear-gradient(
+                135deg,
+                #f4eee4,
+                #e6dac9
+            );
+
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        isolation: isolate;
+        &::before{
+            content: "";
+            position: absolute;
+            width: 650px;
+            height: 650px;
+            right: -8%;
+            transform: translateY(-50%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(
+                circle,
+                rgba(197, 162, 99, 0.16)0%,
+                rgba(197, 162, 99, 0.07)35%,
+                transparent 70%
+            );
+            filter: blur(35px);
+            animation: luxury-ambient-light 12s ease-in-out infinite alternate;
+        }
+        &::after{
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            pointer-events: none;
+
+            background: radial-gradient(
+                ellipse at 68% 50%,
+                transparent 0% 20%,
+                rgba(255, 241, 207, 0.12)28%,
+                rgba(255, 225, 170, 0.72)38%,
+                rgba(177, 138, 80, 0.25)48%,
+                transparent 68%
+            );
+
+            opacity: 0;
+            transform: scale(0.35);
+            filter: blur(22px);
+
+            animation: luxury-portal-flash 2.8s
+                cubic-bezier(0.16, 1, 0.3, 1)both;
+        }
+    }
+
+    .tier-vortex-canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+
+    .luxury-hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 760px;
+        padding: 8rem 8%;
+
+        h1 {
+            color: $luxury-dark;
+            font-size: clamp(4rem, 9vw, 8rem);
+            font-weight: 400;
+            line-height: 0.95;
+            letter-spacing: -0.055em;
+
+            span {
+                display: block;
+                color: $luxury-gold;
+                font-style: italic;
+                font-weight: 400;
+            }
+        }
+
+        .tier-description {
+            max-width: 560px;
+            color: $tier-muted;
+            font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+            line-height: 1.8;
+            margin: 2rem 0;
+        }
+    }
+
+    .luxury-hero-caption {
+        display: block;
+        margin-top: 3rem;
+        color: $luxury-coffee;
+        font-size: 1rem;
+        font-style: italic;
+        letter-spacing: 0.06em;
+    }
+   
+    // 4. BOTONES
+
+        .btn-primary {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            padding: 1rem 1.8rem;
+
+            color: #fffaf2;
+            background: $luxury-coffee;
+            border: 1px solid $luxury-coffee;
+            border-radius: 3px;
+
+            font-size: 1rem;
+            letter-spacing: 0.04em;
+            text-decoration: none;
+
+            overflow: hidden;
+
+            transition:
+                background 0.6s ease,
+                color 0.6s ease,
+                transform 0.6s cubic-bezier(.22, 1, .36, 1),
+                box-shadow 0.8s ease,
+                border-color 0.6s ease;
+
+            span {
+                display: inline-block;
+                transition: transform 0.6s cubic-bezier(.22, 1, .36, 1);
+            }
+
+            &:hover {
+                background: $luxury-gold;
+                border-color: $luxury-gold;
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(99, 72, 38, 0.16);
+
+            span {
+                transform: translateX(5px);
+            }
+        }
+
+        &:focus-visible {
+            outline: 2px solid $luxury-gold;
+            outline-offset: 5px;
+        }
+
+        &:active {
+            transform: translateY(-1px);
+        }
+    }
+
+
+    // 5. SECCIONES
+
+    .tier-section {
+        padding: clamp(5rem, 10vw, 9rem) 8%;
+    }
+
+    .section-heading {
+        max-width: 760px;
+        margin: 0 auto 4rem;
+        text-align: center;
+
+        h2 {
+            color: $luxury-dark;
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin: 1.5rem 0;
+
+            span {
+                color: $luxury-gold;
+                font-style: italic;
+            }
+        }
+
+        p {
+            color: $tier-muted;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+    }
+
+
+    // 6. INTRODUCCIÓN
+
+    .luxury-intro {
+        background: $tier-surface;
+    }
+
+    .luxury-statement {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 6rem;
+
+        p {
+            color: $luxury-coffee;
+            text-align: center;
+            font-size: clamp(1.8rem, 4vw, 3.4rem);
+            font-style: italic;
+
+            em {
+                color: $luxury-gold;
+            }
+        }
+    }
+
+    .luxury-statement-line {
+        width: 70px;
+        height: 1px;
+        background: $luxury-gold-light;
+    }
+
+    .luxury-card {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+
+        background: rgba(255, 255, 255, 0.42);
+        border: 1px solid rgba(177, 138, 80, 0.2);
+        border-radius: 5px;
+        padding: 2.5rem;
+
+        transition:
+            transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+            background 0.5s ease,
+            border-color 0.5s ease,
+            box-shadow 0.6s ease;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+
+            background: linear-gradient(
+                115deg,
+                transparent 25%,
+                rgba(255, 255, 255, 0.55) 50%,
+                transparent 75%
+            );
+
+            transform: translateX(-120%);
+            transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        &:hover {
+            transform: translateY(-9px);
+            background: #fffaf3;
+            border-color: rgba(177, 138, 80, 0.55);
+            box-shadow: 0 22px 55px rgba(91, 68, 42, 0.1);
+
+            &::before {
+            transform: translateX(120%);
+            }
+        }
+
+        .solution-number {
+            color: $luxury-gold;
+        }
+
+        h3 {
+            color: $luxury-dark;
+            font-size: 1.6rem;
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        p {
+            color: $tier-muted;
+            line-height: 1.8;
+        }
+    }
+   
+   // ========================================
+    // SOLUCIONES — LUXURY
+    // ========================================
+
+    .solutions-grid.luxury-solutions-grid{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .solution-card.luxury-card{
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    // 8. FILOSOFÍA
+
+    .luxury-philosophy {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 600px;
+        overflow: hidden;
+        background:
+            radial-gradient(
+                circle at 80% 50%,
+                rgba(214, 189, 145, 0.2),
+                transparent 35%
+            ),
+            $luxury-dark;
+    }
+
+    .luxury-philosophy-content {
+        position: relative;
+        z-index: 2;
+        max-width: 680px;
+
+        h2 {
+            color: #f8f1e5;
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 400;
+            line-height: 1.05;
+            margin: 2rem 0;
+
+            em {
+                display: block;
+                color: $luxury-gold-light;
+                font-weight: 400;
+            }
+        }
+
+        p {
+            color: #d2c2aa;
+            font-size: 1.15rem;
+            line-height: 1.9;
+        }
+    }
+
+    .luxury-philosophy-decoration {
+        position: absolute;
+        right: 8%;
+        width: 300px;
+        height: 300px;
+        opacity: 0.3;
+
+        span {
+            position: absolute;
+            inset: 0;
+            border: 1px solid $luxury-gold-light;
+            border-radius: 50%;
+
+            &:nth-child(2) {
+                inset: 25px;
+            }
+
+            &:nth-child(3) {
+                inset: 50px;
+            }
+        }
+    }
+
+
+    // 9. PROYECTOS
+
+    .luxury-projects {
+        background: $tier-surface;
+    }
+    .luxury-projects-grid{
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2.5rem;
+
+        width: 100%;
+        max-width: 120rem;
+        margin: 0 auto;
+        align-items: center;
+    }
+
+    .luxury-project-card{
+        min-width: 0;
+        width: 100%;
+
+        background: #fffaf3;
+        border: 1px solid rgba(177, 138, 80, 0.18);
+        border-radius: 5px;
+        overflow: hidden;
+
+        transition:
+            transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+            border-color 1s ease,
+            box-shadow 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+
+        &:hover {
+            transform: translateY(-4px);
+            border-color: rgba(177, 138, 80, 0.35);
+            box-shadow: 0 12px 35px rgba(91, 68, 42, 0.07);
+        }
+
+        .project-image {
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            img {
+                transition:
+                    scale 1s cubic-bezier(0.22, 1, 0.36, 1);
+
+                &:hover {
+                    scale: 1.07;
+                }
+            }
+        }
+
+        .project-info {
+            padding: 2rem;
+
+            h3 {
+                color: $luxury-dark;
+                font-size: 1.8rem;
+                font-style: italic;
+                transition: color 0.4s ease;
+            }
+
+            p {
+                color: $tier-muted;
+                line-height: 1.8;
+            }
+
+            a {
+                color: $luxury-gold;
+                text-decoration: none;
+                transition: color 0.4s ease;
+
+                &:hover {
+                    color: $luxury-coffee;
+                }
+            }
+        }
+
+        .project-category {
+            color: $luxury-gold;
+            letter-spacing: 0.15em;
+        }
+    }
+    
+// 10. CONTACTO
+
+body.tier-luxury {
+
+    section.tier-section.luxury-contact {
+        text-align: center;
+        background: linear-gradient(
+            135deg,
+            #e7dac7,
+            #f4eee4
+        );
+    }
+
+    .luxury-contact-content {
+        max-width: 760px;
+        margin: auto;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2rem;
+
+        h2 {
+            color: $luxury-coffee;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 400;
+            line-height: 1.1;
+            margin: 2rem 0;
+
+            em {
+                display: block;
+                color: $luxury-gold;
+            }
+        }
+
+        p {
+            color: $tier-muted;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 0;
+        }
+        .btn-primary{
+            margin-top: 3rem;
+            flex-shrink: 0;
+        }
+    }
+}
+// ========================================
+// 11. FOOTER — LUXURY
+// ========================================
+
+.luxury-footer {
+    padding: 65px 10vw 25px;
+    background: #30251d;
+    color: #eee2cf;
+    border-top: 1px solid rgba(177, 138, 80, 0.25);
+
+    .footer-content {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 60px;
+        padding-bottom: 50px;
+    }
+
+    .footer-brand {
+        max-width: 380px;
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #f8f1e5;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-decoration: none;
+
+            span {
+                color: $luxury-gold-light;
+            }
+
+            .logo-mark {
+                width: 32px;
+                height: 32px;
+                object-fit: contain;
+            }
+        }
+
+        p {
+            max-width: 340px;
+            margin-top: 18px;
+            color: #c4b49c;
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+    }
+
+    .footer-navigation {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+
+        a {
+            color: #e8d7bd;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: $luxury-gold-light;
+            }
+        }
+    }
+
+    .tier-footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        padding-top: 25px;
+        border-top: 1px solid rgba(177, 138, 80, 0.25);
+
+        p,
+        span {
+            color: #c4b49c;
+            font-size: 0.78rem;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        span {
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+    }
+}
+
+// 12. RESPONSIVE
+
+@media (max-width: 768px) {
+
+        .luxury-hero {
+            min-height: 850px;
+        }
+
+        .luxury-hero-content {
+            padding: 7rem 7% 5rem;
+
+            h1 {
+                font-size: clamp(3.5rem, 14vw, 6rem);
+            }
+        }
+
+        .luxury-statement {
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .luxury-statement-line {
+            width: 55px;
+        }
+        
+        .luxury-philosophy {
+            min-height: 520px;
+        }
+
+        .luxury-philosophy-decoration {
+            right: -100px;
+            opacity: 0.15;
+        }
+        .luxury-projects-grid{
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+    }
+}
+@media(max-width: 768px){
+    body.tier-page.tier-luxury{
+        .solutions-grid.luxury-solutions-grid{
+            grid-template-columns: 1fr;
+            gap: 20px
+        }
+    }
+}
+// AJUSTE FINAL — FOOTER LUXURY MÓVIL
+@media (max-width: 768px) {
+
+    body.tier-page.tier-luxury .luxury-footer {
+
+        .footer-content {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        .footer-brand {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            text-align: center !important;
+            width: 100% !important;
+        }
+
+        .footer-brand p {
+            text-align: center !important;
+            width: 100% !important;
+        }
+
+        .footer-navigation {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            width: 100% !important;
+        }
+
+        .tier-footer-bottom {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+            width: 100% !important;
+        }
+
+        .tier-footer-bottom p,
+        .tier-footer-bottom span {
+            display: block !important;
+            width: 100% !important;
+            text-align: center !important;
+            margin: 0 !important;
+        }
+    }
+}
+
+
+/* ========================================
+   LUXURY — CINEMATIC SCROLL REVEAL
+======================================== */
+
+body.tier-luxury.luxury-motion-ready {
+
+    [data-luxury-reveal] {
+        opacity: 0;
+        transform: translateY(38px);
+        filter: blur(5px);
+
+        transition:
+            opacity 1s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 1s cubic-bezier(0.22, 1, 0.36, 1),
+            filter 1s cubic-bezier(0.22, 1, 0.36, 1);
+
+        will-change: opacity, transform, filter;
+    }
+
+    [data-luxury-reveal].is-visible { 
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+        will-change: auto;
+    }
+
+    // Entradas escalonadas de las tarjetas.
+    .luxury-card:nth-child(2) {
+        transition-delay: 120ms;
+    }
+
+    .luxury-card:nth-child(3) {
+        transition-delay: 240ms;
+    }
+
+    .luxury-card:nth-child(4) {
+        transition-delay: 360ms;
+    }
+
+    .luxury-project-card:nth-child(2) {
+        transition-delay: 180ms;
+    }
+
+}
+
+// Respetar preferencias de movimiento reducido.
+@media (prefers-reduced-motion: reduce) {
+
+    body.tier-luxury.luxury-motion-ready {
+
+        [data-luxury-reveal] {
+            opacity: 1;
+            transform: none;
+            filter: none;
+            transition: none;
+        }
+
+    }
+
+}
+
+/* ========================================
+   LUXURY — PROJECT IMAGE PARALLAX
+======================================== */
+
+body.tier-luxury {
+
+    .luxury-project-card {
+
+        .project-image {
+            overflow: hidden;
+        }
+
+        .project-image img {
+            transform: translate3d(
+                0,
+                var(--luxury-parallax-y, 0px),
+                0
+            );
+
+            will-change: transform;
+        }
+
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    body.tier-luxury {
+
+        .luxury-project-card .project-image img {
+            transform: none;
+            will-change: auto;
+        }
+
+    }
+
+}
+
+/* ========================================
+   LUXURY — GOLDEN LIGHT REFLECTION
+======================================== */
+
+@property --luxury-shine-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+body.tier-luxury {
+
+    .luxury-philosophy-decoration {
+
+        span {
+            border-color: rgba(177, 138, 80, 0.35);
+
+            &::before {
+                content: "";
+                position: absolute;
+                inset: -1px;
+                padding: 1px;
+                border-radius: inherit;
+
+                background: conic-gradient(
+                    from var(--luxury-shine-angle),
+                    transparent 0deg 285deg,
+                    rgba(177, 138, 80, 0.5) 315deg,
+                    #fff1cf 330deg,
+                    rgba(177, 138, 80, 0.7) 345deg,
+                    transparent 360deg
+                );
+
+                -webkit-mask:
+                    linear-gradient(#fff 0 0) content-box,
+                    linear-gradient(#fff 0 0);
+                -webkit-mask-composite: xor;
+
+                mask:
+                    linear-gradient(#fff 0 0) content-box,
+                    linear-gradient(#fff 0 0);
+                mask-composite: exclude;
+
+                animation: luxury-golden-shine 18s linear infinite;
+            }
+        }
+    }
+}
+
+@keyframes luxury-golden-shine {
+    to {
+        --luxury-shine-angle: 360deg;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.tier-luxury .luxury-philosophy-decoration span::before {
+        animation: none;
+    }
+}
+
+@keyframes luxury-ambient-light{
+    from{
+        opacity: 0.55;
+        transform: translateY(-50%) scale(0.95);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(-50%) scale(1.08);
+    }
+}
+@media (prefers-reduced-motion: reduce){
+    body.tier-luxury .luxury-hero::before{
+        animation: none;
+    }
+}
+
+/* ========================================
+   LUXURY — CINEMATIC HERO INTRO
+======================================== */
+
+body.tier-luxury {
+
+    // Estado inicial de cada elemento
+    .luxury-hero-content .kicker,
+    .luxury-hero-content h1,
+    .luxury-hero-content h1 span,
+    .luxury-hero-content .tier-description,
+    .luxury-hero-caption,
+    .luxury-hero .btn-primary {
+
+        opacity: 0;
+        filter: blur(8px);
+        transform: translateY(28px);
+
+        animation: luxury-hero-entry 1.3s
+            cubic-bezier(.22, 1, .36, 1) forwards;
+    }
+
+    // Secuencia de aparición
+    .luxury-hero-content .kicker {
+        animation-delay: 1.05s;
+    }
+
+    .luxury-hero-content h1 {
+        animation-delay: 1.35s;
+    }
+
+    .luxury-hero-content h1 span {
+        animation-delay: 1.65s;
+    }
+
+    .luxury-hero-content .tier-description {
+        animation-delay: 2s;
+    }
+
+    .luxury-hero-caption {
+        animation-delay: 2.35s;
+    }
+
+    .luxury-hero .btn-primary {
+        animation-delay: 2.7s;
+    }
+}
+
+@keyframes luxury-hero-entry {
+    to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+    }
+}
+
+// Accesibilidad
+@media (prefers-reduced-motion: reduce) {
+
+    body.tier-luxury {
+
+        .luxury-hero-content .kicker,
+        .luxury-hero-content h1,
+        .luxury-hero-content h1 span,
+        .luxury-hero-content .tier-description,
+        .luxury-hero-caption,
+        .luxury-hero .btn-primary {
+
+            animation: none;
+            opacity: 1;
+            filter: none;
+            transform: none;
+        }
+    }
+}
+
+/* ========================================
+   LUXURY — GALACTIC ARRIVAL
+======================================== */
+
+body.tier-luxury {
+
+    .luxury-hero .tier-vortex-canvas {
+        transform-origin: 68% 50%;
+
+        animation: luxury-galactic-arrival 2.8s
+            cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+}
+
+@keyframes luxury-galactic-arrival {
+
+    0% {
+        transform: scale(2.2);
+        opacity: 0;
+        filter: blur(18px) brightness(1.8);
+    }
+
+    35% {
+        opacity: 1;
+        filter: blur(5px) brightness(1.5);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        filter: blur(0) brightness(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.tier-luxury .luxury-hero .tier-vortex-canvas {
+        animation: none;
+        transform: none;
+        filter: none;
+        opacity: 1;
+    }
+    body.tier-luxury .luxury-hero::after{
+        animation: none;
+        opacity: 0;
+    }
+}
+
+@keyframes luxury-portal-flash{
+    0%{
+        opacity: 0;
+        transform: scale(0.75);
+        filter: blur(12px);
+    }
+    35%{
+        opacity: 0.45;
+        transform: scale(1);
+        filter: blur(6px);
+    }
+    65%{
+        opacity: 0.2;
+        transform: scale(1.12);
+        filter: blur(8px);
+    }
+    100%{
+        opacity: 0;
+        transform: scale(1.2);
+        filter: blur(12px);
+    }
+}
+
+// ========================================
+// CORRECCIÓN DE ESTILOS GLOBALES — LUXURY
+// ========================================
+
+body.tier-luxury {
+
+    #contact {
+        background: linear-gradient(
+            135deg,
+            #e7dac7,
+            #f4eee4
+        );
+
+        border-top: 1px solid rgba(177, 138, 80, 0.2);
+        border-bottom: 1px solid rgba(177, 138, 80, 0.2);
+
+        text-align: center;
+    }
+
+    #contact h2 {
+        color: $luxury-coffee;
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: clamp(3rem, 6vw, 5rem);
+        font-weight: 400;
+        letter-spacing: normal;
+        line-height: 1.1;
+        margin: 2rem 0;
+
+        em {
+            display: block;
+            color: $luxury-gold;
+        }
+    }
+}
+
+// ========================================
+// BOTONES — AISLAMIENTO DE LUXURY
+// ========================================
+
+body.tier-luxury {
+
+    a.btn-primary {
+        padding: 1rem 1.8rem;
+        border-radius: 3px;
+        background: $luxury-coffee;
+        color: #fffaf2;
+        border: 1px solid $luxury-coffee;
+
+        font-size: 1rem;
+        font-weight: 400;
+        text-decoration: none;
+
+        transition:
+            background .6s ease,
+            color .6s ease,
+            transform .6s cubic-bezier(.22, 1, .36, 1),
+            box-shadow .8s ease,
+            border-color .6s ease;
+
+        &:hover {
+            background: $luxury-gold;
+            border-color: $luxury-gold;
+            color: #fffaf2;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(99, 72, 38, .16);
+        }
+
+        &:focus-visible {
+            outline: 2px solid $luxury-gold;
+            outline-offset: 5px;
+        }
+
+        &:active {
+            transform: translateY(-1px);
+        }
+    }
+}
+
+// ========================================
+// KICKERS — LUXURY
+// ========================================
+
+body.tier-luxury {
+
+    .luxury-intro .kicker,
+    .luxury-solutions .kicker,
+    .luxury-projects .kicker,
+    .luxury-contact .kicker {
+
+        display: block;
+        width: 100%;
+        text-align: center;
+        align-self: center;
+    }
+}
+
+body.tier-luxury #contact a.btn-primary {
+    display: inline-flex !important;
+    width: auto;
+    margin-top: 4rem !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    align-self: center !important;
+    float: none !important;
+}
+@media (max-width: 768px){
+    #primary-navigation{
+        background: black;
+        a{
+            color: $luxury-gold;
+            transition: color .3s ease;
+            &:hover,
+            &.active{
+                color: $tier-surface;
+            }
+        }
+    }
+}
+
+
+// ========================================
+// VORTEX HOME — TARJETAS DE GAMAS
+// ========================================
+
+#projects {
+
+    .tier-gamas-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        margin-top: 3rem;
+    }
+
+    .tier-gama-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 340px;
+        padding: 30px;
+        border: 1px solid var(color-line);
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(color-bg-elev);
+
+        transition:
+            transform .4s cubic-bezier(.22, 1, .36, 1),
+            border-color .4s ease,
+            box-shadow .4s ease;
+
+        &:hover {
+            transform: translateY(-8px);
+        }
+
+        h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+        }
+
+        p {
+            color: var(--text-dim);
+            font-size: .95rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+    }
+
+    .tier-gama-number {
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .14em;
+    }
+
+    .tier-gama-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        width: fit-content;
+        margin-top: auto;
+        font-weight: 600;
+        transition: gap .3s ease;
+
+        &:hover {
+            gap: 14px;
+        }
+    }
+
+    // ESSENTIAL
+
+    .tier-gama-essential {
+        border-color: rgba(139, 92, 246, .3);
+
+        .tier-gama-number,
+        .tier-gama-link {
+            color: #a78bfa;
+        }
+
+        &:hover {
+            border-color: #8b5cf6;
+            box-shadow: 0 18px 40px rgba(139, 92, 246, .13);
+        }
+    }
+
+    // BUSINESS
+
+    .tier-gama-business {
+        border-color: rgba(59, 130, 246, .3);
+
+        .tier-gama-number,
+        .tier-gama-link {
+            color: #60a5fa;
+        }
+
+        &:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 18px 40px rgba(59, 130, 246, .13);
+        }
+    }
+
+    // LUXURY
+
+    .tier-gama-luxury {
+        border-color: rgba(177, 138, 80, .35);
+
+        .tier-gama-number,
+        .tier-gama-link {
+            color: #d6bd91;
+        }
+
+        &:hover {
+            border-color: #b18a50;
+            box-shadow: 0 18px 40px rgba(177, 138, 80, .13);
+        }
+    }
+
+    // RESPONSIVE
+
+    @media (max-width: 900px) {
+        .tier-gamas-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 600px) {
+        .tier-gamas-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .tier-gama-card {
+            min-height: 300px;
+        }
+    }
+}

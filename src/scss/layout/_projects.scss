@@ -11,3 +11,44 @@
     gap: 36px;
   }
 }
+// VORTEX HOME - PROYECTOS
+#projects{
+  .project-category{
+    margin-top: 5rem;
+    &:first-of-type{
+      margin-top: 3rem;
+    }
+  }
+  .category-heading{
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+
+    .category-number{
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--color-violet);
+      line-height: 1;
+    }
+    h3{
+      font-size: 1.6rem;
+      margin-bottom: .5rem;
+    }
+    p{
+      color: var(--text-dim);
+      max-width: 650px;
+    }
+  }
+  .projects-grid{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+
+    @include tablet-down{
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    @media (max-width: 768px){
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -141,10 +141,11 @@ export function initVortex(
   }
 
   function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, LOW_POWER ? 1 : 1.5);
+    DPR = Math.min(window.devicePixelRatio || 1, LOW_POWER ? 1 : 1.25);
     W = canvas.width = canvas.offsetWidth * DPR;
     H = canvas.height = canvas.offsetHeight * DPR;
-    cx = W * 0.68; cy = H * 0.5;
+    cx = W * 0.68;
+    cy = H * 0.5;
     coreR = Math.min(W, H) * config.coreSize;
     maxR = Math.max(W, H) * config.radius; // bigger, fills most of the hero
     buildStars();
@@ -218,7 +219,7 @@ const filamentParticles = [];
 
 if (config.renderer === 'filament') {
 
-  const PARTICLE_COUNT = LOW_POWER ? 900 : 2200;
+  const PARTICLE_COUNT = LOW_POWER ? 900 : 1400;
 
   for (let i = 0; i < PARTICLE_COUNT; i++) {
 
@@ -277,6 +278,39 @@ if (config.renderer === 'spiral') {
 
 
 // ========================================
+// PARTÍCULAS DORADAS — LUXURY
+// ========================================
+
+const goldenParticles = [];
+
+if (config.renderer === 'golden') {
+
+  const PARTICLE_COUNT = LOW_POWER ? 160 : 360;
+
+  for (let particleIndex = 0; particleIndex < PARTICLE_COUNT; particleIndex++) {
+
+    goldenParticles.push({
+      arm: Math.floor(Math.random() * config.arms),
+
+      progress: Math.random(),
+
+      offset: (Math.random() - 0.5) * 0.65,
+
+      size: Math.random() * 1.3 + 0.35,
+
+      phase: Math.random() * Math.PI * 2,
+
+      speed: Math.random() * 0.45 + 0.15,
+
+      colorT: Math.random()
+    });
+
+  }
+}
+
+
+
+// ========================================
 // NUBES DE POLVO CÓSMICO — BUSINESS
 // ========================================
 
@@ -284,7 +318,7 @@ const dustClouds = [];
 
 if (config.renderer === 'filament') {
 
-  const DUST_COUNT = LOW_POWER ? 180 : 450;
+  const DUST_COUNT = LOW_POWER ? 180 : 300;
 
   for (let i = 0; i < DUST_COUNT; i++) {
 
@@ -314,7 +348,7 @@ const depthParticles = [];
 
 if (config.renderer === 'filament') {
 
-  const DEPTH_COUNT = LOW_POWER ? 250 : 650;
+  const DEPTH_COUNT = LOW_POWER ? 250 : 400;
 
   for (let i = 0; i < DEPTH_COUNT; i++) {
 
@@ -343,7 +377,7 @@ const armHighlights = [];
 
 if (config.renderer === 'filament') {
 
-  const HIGHLIGHT_COUNT = LOW_POWER ? 45 : 100;
+  const HIGHLIGHT_COUNT = LOW_POWER ? 45 : 65;
 
   for (let i = 0; i < HIGHLIGHT_COUNT; i++) {
 
@@ -934,15 +968,219 @@ function drawSpiralGalaxy() {
 }
 
 
-  const FRAME_INTERVAL = config.renderer === 'spiral' ? 1000 / 30 : LOW_POWER ? 1000 / 30 : 0; // cap to 30fps on touch/small screens
+// ========================================
+// LUXURY — GOLDEN GALAXY
+// ========================================
+
+function drawGoldenGalaxy() {
+
+  const rotation = time * config.rotationSpeed;
+  const SEGMENTS = LOW_POWER ? 42 : 64;
+
+  // ========================================
+  // 1. BRAZOS ESPIRALES DORADOS
+  // ========================================
+
+  for (let arm = 0; arm < config.arms; arm++) {
+
+    ctx.beginPath();
+
+    for (let step = 0; step <= SEGMENTS; step++) {
+
+      const progress = step / SEGMENTS;
+
+      const radius =
+        coreR + (maxR - coreR) * progress;
+
+      const baseAngle =
+        (arm / config.arms) * Math.PI * 2;
+
+      const spiralAngle =
+        baseAngle +
+        config.wind * Math.log(radius / coreR + 1) +
+        rotation;
+
+      // Irregularidad orgánica.
+      const turbulence =
+        Math.sin(progress * 19 + arm * 2.1 + time * 0.3) * 0.075 +
+        Math.sin(progress * 37 - arm + time * 0.2) * 0.025;
+
+      const radialVariation =
+        Math.sin(progress * 23 + arm * 1.8) * 0.018;
+
+      const angle = spiralAngle + turbulence;
+
+      const finalRadius =
+        radius * (1 + radialVariation);
+
+      const x =
+        cx + Math.cos(angle) * finalRadius;
+
+      const y =
+        cy + Math.sin(angle) * finalRadius * config.squash;
+
+      if (step === 0) {
+        ctx.moveTo(x, y);
+      } else {
+        ctx.lineTo(x, y);
+      }
+
+    }
+
+    const color = paletteColor(arm / config.arms);
+
+    // Primera capa: filamento suave.
+    ctx.strokeStyle = rgba(color, 0.38);
+    ctx.lineWidth = 4 * DPR;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+
+    // Segunda capa: núcleo del filamento.
+    ctx.strokeStyle = rgba(color, 0.42);
+    ctx.lineWidth = 1.6 * DPR;
+    ctx.shadowColor = 'rgba(197, 162, 99, 0.35)';
+    ctx.shadowBlur = LOW_POWER ? 2 : 5;
+    ctx.shadowBlur = 0;
+    ctx.stroke();
+
+  }
+  // ========================================
+  // 2. PARTÍCULAS DE POLVO ESTELAR
+  // ========================================
+
+  goldenParticles.forEach(particle => {
+
+    const progress = particle.progress;
+
+    const radius =
+      coreR + (maxR - coreR) * Math.pow(progress, 0.88);
+
+    const armAngle =
+      (particle.arm / config.arms) * Math.PI * 2;
+
+    const spiralAngle =
+      armAngle +
+      config.wind * Math.log(radius / coreR + 1) +
+      rotation;
+
+    const irregularity =
+      Math.sin(
+      progress * 21 +
+      particle.phase +
+      time * 0.25
+    ) * 0.14;
+
+    const angle =
+      spiralAngle + particle.offset + irregularity;
+
+    const x =
+      cx + Math.cos(angle) * radius;
+
+    const y =
+      cy + Math.sin(angle) * radius * config.squash;
+
+    const pulse =
+      0.40 +
+      Math.sin(time * particle.speed + particle.phase) * 0.45;
+
+    const alpha =
+      pulse * (1 - progress * 0.35);
+
+    const color = paletteColor(particle.colorT);
+
+    ctx.beginPath();
+
+    ctx.fillStyle = rgba(color, alpha);
+
+    ctx.arc(
+      x,
+      y,
+      particle.size * DPR,
+      0,
+      Math.PI * 2
+    );
+
+    ctx.fill();
+
+  });
+
+  // ========================================
+  // 3. NÚCLEO DORADO
+  // ========================================
+
+  const glowRadius = coreR * 3.2;
+
+  const nucleusGradient = ctx.createRadialGradient(
+    cx, cy, 0,
+    cx, cy, glowRadius
+  );
+
+  nucleusGradient.addColorStop(
+    0,
+    'rgba(255, 225, 170, 0.48)'
+  );
+
+  nucleusGradient.addColorStop(
+    0.18,
+    'rgba(214, 189, 145, 0.28)'
+  );
+
+  nucleusGradient.addColorStop(
+    0.48,
+    'rgba(177, 138, 80, 0.12)'
+  );
+
+  nucleusGradient.addColorStop(
+    1,
+    'rgba(177, 138, 80, 0)'
+  );
+
+  ctx.beginPath();
+  ctx.fillStyle = nucleusGradient;
+  ctx.arc(cx, cy, glowRadius, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Centro cálido y pequeño.
+  ctx.beginPath();
+
+  ctx.fillStyle = 'rgba(255, 225, 170, 0.65)';
+
+  ctx.arc(
+    cx,
+    cy,
+    Math.max(1.5 * DPR, coreR * 0.16),
+    0,
+    Math.PI * 2
+  );
+
+  ctx.fill();
+
+}
+
+  const FRAME_INTERVAL = 1000 / 30;
   let lastFrame = 0;
+  let rafId = 0;
+  let canvasVisible = true;
+  let pageVisible = !document.hidden;
+
+  function scheduleDraw() {
+    if (!rafId && canvasVisible && pageVisible) {
+      rafId = requestAnimationFrame(draw);
+    }
+  }
 
   function draw(now) {
-    requestAnimationFrame(draw);
-    if (FRAME_INTERVAL && now - lastFrame < FRAME_INTERVAL) return;
+    rafId = 0;
+    if (!canvasVisible || !pageVisible) return;
+
+    if (FRAME_INTERVAL && now - lastFrame < FRAME_INTERVAL) {
+      scheduleDraw();
+      return;
+    }
+    const elapsed = lastFrame ? Math.min((now - lastFrame) / 1000, 0.1) : 0;
     lastFrame = now;
 
-    time += 0.016;
+    time += elapsed;
     ctx.clearRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'lighter';
 
@@ -955,6 +1193,7 @@ function drawSpiralGalaxy() {
       ctx.fill();
     });
 
+
     if (config.renderer === 'filament') {
 
       drawFilamentGalaxy();
@@ -962,6 +1201,10 @@ function drawSpiralGalaxy() {
     } else if (config.renderer === 'spiral') {
 
       drawSpiralGalaxy();
+
+    } else if (config.renderer === 'golden') {
+
+      drawGoldenGalaxy();
 
     } else {
 
@@ -991,7 +1234,35 @@ function drawSpiralGalaxy() {
     ctx.fillStyle = vignetteGrad;
     ctx.fillRect(0, 0, W, H);
 
-    } 
+    }
+
+    scheduleDraw();
   }
-  requestAnimationFrame(draw);
+
+  document.addEventListener('visibilitychange', () => {
+    pageVisible = !document.hidden;
+    if (!pageVisible && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+    } else if (pageVisible) {
+      lastFrame = 0;
+      scheduleDraw();
+    }
+  });
+
+  if ('IntersectionObserver' in window) {
+    const canvasObserver = new IntersectionObserver(entries => {
+      canvasVisible = entries[0].isIntersecting;
+      if (!canvasVisible && rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else if (canvasVisible) {
+        lastFrame = 0;
+        scheduleDraw();
+      }
+    }, { threshold: 0.01 });
+    canvasObserver.observe(canvas);
+  }
+
+  scheduleDraw();
 }
